@@ -28,8 +28,8 @@
 | Route | Status |
 |-------|--------|
 | `/` | Landing page — hero, features, legal foundation |
-| `/plots` | Multi-zone list (tomato zone, date palm zone, durum wheat zone demo) |
-| `/plots/[id]` | Zone detail — map selector, crop picker, verdict, irrigation call |
+| `/plots` | Multi-zone list — cards with live score, open / edit (rename) / delete, Add zone (Microtask 6) |
+| `/plots/[id]` | Zone detail — map, crop + soil type-in pickers, stage/water source, live verdict, irrigation call, delete (Microtasks 5–6) |
 | `/research` | Crop research via OpenPlantDB (no auth) + local seed fallback |
 | `/wokwi` | Wokwi field node connection guide |
 | `/login` | Demo login (`demo@saqi.dz/demo123`, `farmer@saqi.dz/agri2026`) |
@@ -57,7 +57,7 @@
 2. ~~**CSS not loading on some renders**~~ ✅ **FIXED — Microtask 2** (root cause: stylesheet was always linked, but ~140 utility classes had no CSS rules) — the user reported "CSS IS NOT FUCKING LOADING." Root cause was Tailwind v4 ESM incompatibility with Next.js. Currently using **pure CSS** in `app/globals.css` (no Tailwind, no PostCSS). Build passes. Verify the CSS link `<link rel="stylesheet" href="/_next/static/css/...">` appears in rendered HTML.
 3. **Map (Leaflet/react-leaflet) may not render** on first load if `leaflet.css` isn't bundled. A `<link>` to `unpkg.com/leaflet@1.9.4/dist/leaflet.css` is in `app/layout.tsx` head.
 4. **AI chat responses** are currently short/local deterministic engine. User wants them elevated/longer (120–200 words, reasoning, actionable). The LLM path (`OPENAI_API_KEY`) is wired but system prompt says "under 130 words" — needs raising.
-5. **Dropdowns** — user wants type-in with icons + data cards instead of dropdowns. Already done in `CropPicker`/`SoilPicker` but only partially wired into `/plots/[id]`.
+5. ~~**Dropdowns**~~ ✅ **FIXED — Microtask 5.** `CropPicker`/`SoilPicker` are type-in search + icon data cards, fully wired into `/plots/[id]`. No `<select>` anywhere on `/plots` or `/plots/[id]`.
 6. ~~**Design is "depressing"/"AI slop"**~~ ✅ **Palette, tokens and clay system overhauled — Microtask 4 (CSS only; component-level layout fixes still open, see Microtask 4 notes)** — current claymorphism dark-green theme. User wants a proper overhaul: not depressing, better colors (not "selling houses"), dark/light mode, claymorphism but refined.
 
 ---
@@ -81,7 +81,10 @@ saqi/
 │   ├── nav.tsx                 # Top navigation
 │   ├── error-boundary.tsx      # React error boundary
 │   ├── map-rectangle-selector.tsx  # Leaflet map + rectangle selector + undo/redo
-│   └── ChatPanel.tsx           # Chat (old, may be unused)
+│   ├── ChatPanel.tsx           # Chat (old, may be unused)
+│   ├── Typeahead.tsx           # Shared type-in combobox (Microtask 5)
+│   ├── CropPicker.tsx          # Crop search + data cards (live)
+│   └── SoilPicker.tsx          # Soil search + data cards (live)
 ├── lib/
 │   ├── types.ts                # TypeScript types (Plot, PlotState, etc.)
 │   ├── crops.ts                # 10 Algerian crops with requirements
@@ -89,7 +92,8 @@ saqi/
 │   ├── irrigation.ts           # Irrigation decision logic
 │   ├── power.ts                # NASA POWER / Open-Meteo fetch
 │   ├── store.ts                # In-memory store (MongoDB option)
-│   └── chat.ts                 # AI chat (local deterministic + OpenAI path)
+│   ├── chat.ts                 # AI chat (local deterministic + OpenAI path)
+│   └── zones.ts                # Zone store (localStorage) + /api/plots/* wrappers (Microtask 6)
 ├── wokwi/
 │   ├── sketch.ino              # ESP32 firmware
 │   ├── diagram.json            # Wokwi wiring
@@ -125,8 +129,8 @@ Requirements:
 - **Not depressing.** Use brighter, plant-fresh colors (sage, moss, terracotta, warm neutrals) — not dark green/black.
 - **Dark mode + light mode** both polished.
 - **Claymorphism but refined** — soft shadows, rounded cards, depth without looking muddy.
-- **Replace dropdowns** with type-in search + icon data cards (already started in `CropPicker`/`SoilPicker` — finish wiring).
-- **Multi-zone management** — user wants to manage "tomato zone, x zone, y zone" — each zone own map, crop, verdict.
+- ~~**Replace dropdowns** with type-in search + icon data cards~~ ✅ DONE — Microtask 5.
+- ~~**Multi-zone management** — "tomato zone, x zone, y zone", each with own map, crop, verdict~~ ✅ DONE — Microtask 6.
 - **Map: draggable rectangle tool** — select crop location on map, multi-select, redo/undo (already in `MapRectangleSelector` — polish it).
 - **Reusable, competitive-grade UI** — looks like a real agtech product, not a student project.
 
@@ -144,7 +148,7 @@ Current: `OpenPlantDB` (no auth) + local seed crops (10 Algerian crops).
 Requirements:
 - **Plant API lookup** when user researches a crop (tomato, date palm, wheat, etc.) — show real botanical data.
 - **Multi-crop management** — user can manage multiple zones with different crops simultaneously.
-- **Zone management UI** — add/remove zones, each with own location + crop + verdict.
+- ~~**Zone management UI** — add/remove zones, each with own location + crop + verdict~~ ✅ DONE — Microtask 6. (Plant API lookup + `/research` still open.)
 
 ### Phase 5: Legal / Security / Login (already done but review)
 - Login page with demo creds (localStorage — NOT production security, disclose this)
@@ -202,8 +206,8 @@ vercel --prod --yes    # or let Vercel auto-deploy on push
 1. Fixed `/plots/[id]` (no 500)
 2. CSS loads on all pages (dark + light mode polished)
 3. Design overhaul — not depressing, claymorphism refined, plant-fresh colors
-4. No dropdowns — type-in + icon data cards
-5. Multi-zone management UI
+4. ✅ No dropdowns — type-in + icon data cards (Microtask 5)
+5. ✅ Multi-zone management UI (Microtask 6)
 6. Map: draggable rectangle, multi-select, undo/redo
 7. Elevated AI responses (120–200 words, trilingual)
 8. Plant API integration for crop research
@@ -310,3 +314,105 @@ Good luck. The repo is at https://github.com/XareDev/saqi — clone it, fix the 
 - Dead components (`Dashboard`, `ChatPanel`, `CalibrationModal`, `PlotForm`, `CropPicker`, `SoilPicker`, `MapCropPicker`, `charts`, `ui`) still have ~100 semantic classes (`hero`, `modal`, `mbar`…) with no CSS. Irrelevant unless revived. The few semantic rules that exist (`.typeahead-*`, `.data-card`, `.field`, `.map-*`) are now themed and valid.
 - Landing hero `h1` carries `clay-pressed`; CSS neutralises the inset for headings. Remove the class in the component when convenient.
 - Utility classes are a hand-maintained plain-CSS layer: new Tailwind-style class names in a page need a rule (or write semantic CSS).
+
+### Microtask 5 — Replace dropdowns with type-in + data cards — ✅ COMPLETE
+
+**Files changed:** `components/CropPicker.tsx`, `components/SoilPicker.tsx`, `app/plots/[id]/page.tsx` (+ new `components/Typeahead.tsx`, one-word `export` in `lib/irrigation.ts`, appended CSS block in `app/globals.css`, this HANDOFF.md).
+
+**What it does**
+- Both pickers are a text input that filters an inline list of **option cards** (icon/emoji, name, and stat chips: water need mm, radiation, salinity dS/m, root depth m, trigger % for crops; available water mm/m, drainage, irrigation rhythm for soils). Clicking an option selects it and a **data-card summary** appears below. Soil also shows a "root-zone store" card (AWC × crop root depth, same clamp as `rootZoneMm`) when a crop is chosen.
+- Search matches EN/FR/AR names and varieties for crops (`blé`, `زيتون`, `water` → watermelon all work) and name/note/region for soils.
+- Shared `components/Typeahead.tsx`: ARIA combobox/listbox, ↑/↓/Enter/Esc, clear button, "n matches" live region, selected row has a check mark. The list renders **inline** (not an overlay), so no clipping and it works on touch.
+- **No `<select>` anywhere.** Growth stage and water source (new on the zone page) are segmented radio buttons.
+- **Wired into `/plots/[id]`:** `onChange` writes `cropId` / `soil` to the zone (localStorage), which re-runs the verdict (debounced 400 ms) and recomputes the irrigation call immediately.
+
+**Bugs fixed on the way**
+- Old pickers closed their list on `onBlur` *before* the option's click fired, so clicking an option could silently do nothing. Fixed with `onMouseDown` preventDefault + widget-level blur check.
+- Old zone page had its **own copy of the crop table** with different numbers than `lib/crops.ts` (e.g. date palm 1500–2500 mm vs 900–1200 mm). It now uses `lib/crops.ts` only, so the cards, the verdict and the irrigation trigger agree.
+- Old crop list on the zone page was a button list of all crops (a dropdown in disguise) and the soil/stage cards were read-only.
+
+### Microtask 6 — Multi-zone management UI — ✅ COMPLETE
+
+**Files changed:** `app/plots/page.tsx`, `app/plots/[id]/page.tsx` (+ new `lib/zones.ts`, CSS block, this HANDOFF.md).
+
+**Data model.** `lib/zones.ts` keeps zones in `localStorage` key `saqi-zones-v1` (per browser, like the demo login). A `Zone` is a Plot whose `cropId` may be `null`. First visit seeds the 3 demo zones; once the key exists (even `[]`) nothing is re-seeded, so deleting everything sticks. Stored JSON is sanitised on read. Zones are pushed to the server with `POST /api/plots` only when they have a crop, before calling the existing verdict / forecast / readings routes.
+
+**List (`/plots`)** — card per zone: crop emoji, name, crop, coords, live score + bar (tone matches the 78/62/45 label thresholds), and actions **Open** (link to `/plots/[id]`), **Edit** (inline rename, Enter/Esc), **Delete** (two-step confirm). **Add zone** creates `Zone N` at default coords (34.85, 5.73) with no crop and opens its detail page. Scores come from the real verdict engine and are cached on the zone with a fingerprint of their inputs; a card only fetches when its cached verdict is missing or stale, sequentially. Empty state when no zones remain.
+
+**Detail (`/plots/[id]`)** — that zone's map (drag the rectangle → lat/lon saved), crop picker, soil picker, stage + water source, **live verdict card** (score, label, headline, four factors with detail, actions, data source), **irrigation call**, rename, delete (two-step, then back to `/plots`). Unknown / deleted ids show "Zone not found" (the old "fall back to zone-1" behaviour is gone). On mobile the columns flatten in the order map → crop → soil → conditions → verdict → irrigation → delete.
+
+**Irrigation call.** Recomputed in the browser with `decideIrrigation` from the zone's latest probe reading + forecast, so it reacts instantly to crop/soil/stage edits. Readings refresh every 30 s. With no readings the card says so, shows the crop's trigger %, the plot ID to point the Wokwi node at, and a **Load demo readings** button (`/api/replay`, labelled "demo replay" in the UI).
+
+**Behaviour changes to be aware of**
+- The three demo zones used to show *hard-coded* scores (65/82/71) and a fake irrigation decision. They now show real engine output (e.g. 65 / 69 / 54 with the bundled seed climate), so the date palm and wheat numbers differ from the old demo values.
+- Zones are **browser-local**. Deleting a zone does not delete its server-side plot or readings (there is no delete API); harmless, but it will linger in MongoDB if used.
+- With no `MONGODB_URI`, the server store is in-memory; on Vercel serverless the plot POST and the following GET can land on different instances. Prod has `MONGODB_URI` set, so it is fine there.
+
+**Verified:** `npm run typecheck` ✅ · `npm run build` ✅ (10 pages; `/plots` static, `/plots/[id]` dynamic) · production server + headless Chromium end-to-end script, **54/54 checks**: seeded list + live scores cached; no `<select>` on list or detail; focus opens all 10 crops; filter by `blé` / `زيتون` / variety; empty state; click, ↑↓+Enter, Enter-picks-first, Esc; selection persists and the server verdict is for the new crop; soil click → AWC / root-zone card; stage control updates the trigger card; irrigation empty state → demo readings → decision; Add zone (blank, default coords, not synced to server); rename + delete persist across reload; delete from detail; deleted/unknown id → not found; delete-all does not reseed; mobile order; no horizontal overflow from page content at 390 px; zero page/console errors. Light + dark screenshots reviewed.
+
+**Not verified / not done**
+- Sandbox has no outbound network: NASA POWER fell back to the bundled seed (the card says "offline seed data"), Open-Meteo was unavailable (the irrigation card says "forecast unavailable, assuming no rain"), and map tiles didn't load. Live-API behaviour is untested here.
+- Not committed, pushed or deployed; `node scripts/smoke.mjs` not run (needs a deploy).
+- **Nav still overflows horizontally below ~768 px** (194 px at 390 px on every page, including untouched `/research`). Known from Microtask 4; page content itself does not overflow.
+- Map component unchanged: Leaflet marker icon is still broken, and a map-drawn *second* rectangle is not saved (a zone stores one location, from the first rectangle's centre).
+- `CropPicker` / `SoilPicker` are no longer dead code; their old classes (`futuristic-panel`, `eyebrow small`, …) are gone. New styles are a semantic-class block at the end of `globals.css` ("MICROTASKS 5 + 6") — no new Tailwind-style names, so the hand-maintained utility layer needs no changes.
+
+### Microtask 7 — Map rectangle selector polish — ✅ COMPLETE
+
+**Files changed:** `components/map-rectangle-selector.tsx` (full rewrite).
+
+**What was broken and fixed:**
+1. **Drag-to-draw didn't work.** The old code used `useMapEvent("click")` to start and `useMapEvent("dragend")` to finish — but `dragend` fires when the map *pans*, not when a rectangle draw completes. Replaced with a `DrawController` component that attaches raw `mousedown`/`mousemove`/`mouseup` listeners to the Leaflet container. While drawing: `map.dragging.disable()` + `cursor: crosshair`. On mouseup: rectangle is created (ignoring clicks < ~10 m).
+2. **Live preview rectangle.** `tempRect` was never updated during drawing. Now `tempBounds` state updates on every `mousemove` while `drawStart` is set, rendering a dashed grey preview `Rectangle`.
+3. **Dynamic `border-l-${...}` class.** The zone-list cards used template-literal class names (`border-l-primary`, `border-l-secondary`, `border-l-accent`) which don't exist as static CSS rules. Replaced with inline `style={{ borderLeft: \`3px solid ${rect.color}\` }}`.
+4. **Popup coordinates.** Now shows both NW and SE corners with `toFixed(4)` in monospace font.
+5. **Zone list coords.** Shows full bounds (`NW → SE`) instead of just one point.
+6. **Removed unused `useMapEvent` import** and the dead `MapEventHandlers` component.
+
+**Verified:** `npm run typecheck` ✅ · `npm run build` ✅ (10 pages).
+
+### Microtask 8 — Page layout refinement (anti-slop) — ✅ COMPLETE
+
+**Files changed:** `components/nav.tsx`, `app/layout.tsx`.
+
+**Nav (`components/nav.tsx`):**
+- **Theme toggle fixed.** Was rendering literal text `"🌙/☀️"` (which wrapped in a 36px button). Now uses lucide `Sun`/`Moon` icons that swap based on `theme` state. CSS workaround in `globals.css` (section 6, item 6) can be removed.
+- **Mobile menu added.** Below 768px the nav links overflowed horizontally (194px overflow at 390px). Now a hamburger button (`Menu`/`X` icons) toggles a vertical dropdown with all links (primary + Login/Legal). Desktop layout unchanged.
+- **Visual separator** (`w-px h-6 bg-border`) between primary nav and secondary (Login/Legal).
+- Extracted a `NavLink` component to avoid repeating the active/inactive class logic.
+
+**Layout (`app/layout.tsx`):**
+- `viewport.themeColor` updated from old `#07110c` to new light background `#f7f5ee`.
+
+**Verified:** `npm run typecheck` ✅ · `npm run build` ✅ (10 pages).
+
+### Microtask 9 — Elevate AI chat responses — ✅ ALREADY DONE (in prior session)
+
+**Files:** `lib/chat.ts`.
+
+The system prompt in `buildSystemPrompt()` already says: *"Be thorough and detailed — give numbers, reasoning, and actionable next steps. Aim for 120-200 words unless the user asks for brevity."* The local deterministic engine already produces 120–200 word responses grounded in plot context (coordinates, crop, verdict score, factor breakdown, probe readings, forecast) in all three languages (EN/FR/AR). No changes needed.
+
+### Microtask 10 — Plant API integration — ✅ COMPLETE
+
+**Files changed:** `app/research/page.tsx`.
+
+**What changed:**
+- **Expanded seed data** from 5 to 10 crops matching `lib/crops.ts` (added olive, watermelon, pepper, barley, citrus). Each seed now includes `water_need_mm`, `salinity_ece`, and `root_depth_m` from the scoring engine.
+- **Search improvements:** shows result count and source badge ("OpenPlantDB" vs "local seeds"). Falls back to local seeds filtered by name/family/genus when the API is unreachable or returns empty. Clear button to dismiss results.
+- **Plant cards** now show: image (with onError fallback to Leaf icon), scientific name (italic), family · genus, and stat chips (water need mm, salinity dS/m, duration, edible/ornamental). "Add as zone" button.
+- **Managed zone cards** now show water need and salinity in the data grid alongside family and type, plus synonym count in the footer.
+- **Page layout** switched from utility-class markup (`min-h-screen px-6 py-8` etc.) to the semantic `zpage`/`zpage-inner`/`zhead` classes from the Microtask 5+6 CSS block, for consistency with `/plots`.
+- Removed unused `useTheme` import and `TREFLE_TOKEN` constant.
+
+**Verified:** `npm run typecheck` ✅ · `npm run build` ✅ (10 pages; `/research` grew from 4.82 kB to 5.79 kB).
+
+### Microtask 11 — Login + legal + security polish — ✅ ALREADY COMPLETE (reviewed)
+
+**Files:** `app/login/page.tsx`, `app/legal/page.tsx`.
+
+Reviewed both pages — all requirements met:
+- **Login:** demo creds (`demo@saqi.dz/demo123`, `farmer@saqi.dz/agri2026`) stored in `localStorage` only. Explicit disclosure: *"For the CS club hackathon — localStorage demo auth, not production security."*
+- **Legal:** all four sections present — (1) Algeria Executive Decree 20-254 amended by 25-311 + 2026 Finance Law (Law 25-17) 6-year tax exemption + startup.dz portal, (2) Law 18-07 personal data + data handling notices, (3) demo disclosure (emulated probe via Wokwi potentiometer, synthetic replay data, no accuracy/yield guarantees), (4) contact.
+- No changes needed.
+
+**Verified:** `npm run typecheck` ✅ · `npm run build` ✅.

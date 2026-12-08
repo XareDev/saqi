@@ -10,7 +10,7 @@ import type {
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** Plant-available water capacity, mm per metre of soil. */
-const SOIL_AWC: Record<SoilType, number> = {
+export const SOIL_AWC: Record<SoilType, number> = {
   sandy: 80,
   loam: 160,
   clay: 200,

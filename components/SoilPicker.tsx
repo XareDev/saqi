@@ -1,150 +1,171 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
-import { GaugeIcon, DropletIcon, LeafIcon } from "./ui";
+import { Layers, Droplets, Waves, Gauge, MapPin, Mountain } from "lucide-react";
+import { SOIL_AWC } from "@/lib/irrigation";
 import type { SoilType } from "@/lib/types";
+import Typeahead from "./Typeahead";
 
-const SOIL_TYPES: {
+interface SoilInfo {
   id: SoilType;
   label: string;
-  awc: string;
+  drainage: string;
+  rhythm: string;
   note: string;
-  icon: React.ReactNode;
-}[] = [
+  where: string;
+}
+
+const SOILS: SoilInfo[] = [
   {
     id: "sandy",
     label: "Sandy",
-    awc: "80 mm/m",
-    note: "Fast drainage, frequent light irrigation",
-    icon: <DropletIcon className="icon" />,
+    drainage: "Very fast",
+    rhythm: "Frequent, short cycles",
+    note: "Holds little water, so the root zone dries out within a day or two of irrigation.",
+    where: "Saharan dunes and ergs (Souf, Adrar)",
   },
   {
     id: "loam",
     label: "Loam",
-    awc: "160 mm/m",
-    note: "Balanced water retention and drainage",
-    icon: <LeafIcon className="icon" />,
+    drainage: "Moderate",
+    rhythm: "Every few days",
+    note: "Balanced retention and drainage; forgiving for most vegetables and orchards.",
+    where: "River terraces, Mitidja plain",
   },
   {
     id: "clay",
     label: "Clay",
-    awc: "200 mm/m",
-    note: "High retention, risk of waterlogging",
-    icon: <GaugeIcon className="icon" />,
+    drainage: "Slow",
+    rhythm: "Infrequent, deep cycles",
+    note: "High retention but slow infiltration; watch for waterlogging and runoff.",
+    where: "Tell valleys, high plains depressions",
   },
   {
     id: "calcareous",
     label: "Calcareous",
-    awc: "110 mm/m",
-    note: "Alkaline, common in Saharan oases",
-    icon: <GaugeIcon className="icon" />,
+    drainage: "Fast",
+    rhythm: "Frequent, light cycles",
+    note: "Alkaline, lime-rich soil; can lock up iron and phosphorus and often carries salts.",
+    where: "Saharan oases, steppe margins (Ziban, M'zab)",
   },
 ];
+
+/** Same clamp as lib/irrigation.ts rootZoneMm, so the card matches the engine. */
+const rootZone = (soil: SoilType, depthM: number) =>
+  Math.round(Math.min(240, Math.max(30, SOIL_AWC[soil] * depthM)));
 
 export interface SoilPickerProps {
   value: SoilType;
   onChange: (id: SoilType) => void;
+  /** If a crop is chosen, show how much water this soil stores in its root zone. */
+  rootDepthM?: number;
 }
 
-export default function SoilPicker({ value, onChange }: SoilPickerProps) {
-  const [query, setQuery] = useState("");
-  const [focused, setFocused] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+function matchesSoil(s: SoilInfo, q: string): boolean {
+  return (
+    s.label.toLowerCase().includes(q) ||
+    s.note.toLowerCase().includes(q) ||
+    s.where.toLowerCase().includes(q) ||
+    s.drainage.toLowerCase().includes(q)
+  );
+}
 
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase();
-    return SOIL_TYPES.filter(
-      (s) => s.label.toLowerCase().includes(q) || s.note.toLowerCase().includes(q)
-    );
-  }, [query]);
+function SoilOption({ soil }: { soil: SoilInfo }) {
+  return (
+    <>
+      <span className="tp-emoji tp-icon-tile" aria-hidden="true">
+        <Mountain size={20} />
+      </span>
+      <span className="tp-body">
+        <span className="tp-title">{soil.label}</span>
+        <span className="tp-sub">{soil.where}</span>
+        <span className="tp-chips">
+          <span className="tp-chip" title="Available water capacity">
+            <Droplets size={12} />
+            {SOIL_AWC[soil.id]} mm/m
+          </span>
+          <span className="tp-chip" title="Drainage speed">
+            <Waves size={12} />
+            {soil.drainage}
+          </span>
+          <span className="tp-chip" title="Typical irrigation rhythm">
+            <Gauge size={12} />
+            {soil.rhythm}
+          </span>
+        </span>
+      </span>
+    </>
+  );
+}
 
-  const selected = SOIL_TYPES.find((s) => s.id === value) ?? SOIL_TYPES[0];
-  const Icon = selected.icon;
+export default function SoilPicker({ value, onChange, rootDepthM }: SoilPickerProps) {
+  const selected = SOILS.find((s) => s.id === value) ?? SOILS[0];
 
   return (
-    <section className="futuristic-panel">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow small">Soil</p>
-          <h2>What is your soil made of?</h2>
-        </div>
+    <section className="picker" aria-label="Soil">
+      <div className="picker-head">
+        <span className="picker-eyebrow">Soil</span>
+        <h3 className="picker-title">What is your soil made of?</h3>
       </div>
 
-      <div className="typeahead-wrap">
-        {<LeafIcon className="typeahead-icon" />}
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setFocused(true);
-          }}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && filtered.length) {
-              onChange(filtered[0].id);
-              setQuery("");
-              setFocused(false);
-            }
-          }}
-          placeholder="Type a soil (sandy, loam, clay…)"
-          className="typeahead-input"
-        />
-      </div>
+      <Typeahead<SoilInfo>
+        items={SOILS}
+        getId={(s) => s.id}
+        matches={matchesSoil}
+        selectedId={selected.id}
+        onSelect={(s) => onChange(s.id)}
+        renderOption={(s) => <SoilOption soil={s} />}
+        placeholder="Search soils — sandy, loam, clay, calcareous…"
+        label="Search soil types"
+        emptyText="No soil type matches that search."
+        icon={<Layers size={18} />}
+      />
 
-      {focused && query.length > 0 ? (
-        <div className="typeahead-list">
-          {filtered.length === 0 ? (
-            <div className="p-3 text-xs text-muted-foreground">No soil types match</div>
-          ) : (
-            filtered.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => {
-                  onChange(s.id);
-                  setQuery("");
-                  setFocused(false);
-                }}
-                className={`typeahead-option ${
-                  s.id === value ? "selected" : ""
-                }`}
-              >
-                {s.icon}
-                <div className="flex-1">
-                  <div className="font-medium">{s.label}</div>
-                  <span className="text-[10px] text-muted-foreground block">
-                    {s.note}
-                  </span>
-                </div>
-              </button>
-            ))
-          )}
+      <div className="picker-summary" aria-live="polite">
+        <div className="picker-summary-head">
+          <span className="tp-emoji tp-icon-tile lg" aria-hidden="true">
+            <Mountain size={26} />
+          </span>
+          <div>
+            <div className="picker-summary-name">{selected.label}</div>
+            <div className="tp-sub">{selected.where}</div>
+          </div>
         </div>
-      ) : null}
 
-      <div className="mt-4">
-        <div className="flex items-baseline gap-2 mb-2">
-          <span className="font-semibold text-sm">{selected.label}</span>
-        </div>
         <div className="icon-grid">
           <div className="data-card">
-            <span className="label">Available water</span>
-            <span className="value">{selected.awc}</span>
-            <span className="note">per metre of soil</span>
+            <span className="label">
+              <Droplets size={12} /> Available water
+            </span>
+            <span className="value">{SOIL_AWC[selected.id]} mm/m</span>
+            <span className="note">plant-available, per metre of soil</span>
           </div>
           <div className="data-card">
-            <span className="label">Drainage</span>
-            <span className="value" style={{ fontSize: "12px" }}>
-              {selected.note.split(",")[0]}
+            <span className="label">
+              <Waves size={12} /> Drainage
             </span>
-            <span className="note">behaviour profile</span>
+            <span className="value">{selected.drainage}</span>
+            <span className="note">how fast water leaves the root zone</span>
           </div>
+          <div className="data-card">
+            <span className="label">
+              <Gauge size={12} /> Rhythm
+            </span>
+            <span className="value">{selected.rhythm}</span>
+            <span className="note">typical drip schedule</span>
+          </div>
+          {rootDepthM ? (
+            <div className="data-card">
+              <span className="label">
+                <MapPin size={12} /> Root-zone store
+              </span>
+              <span className="value">{rootZone(selected.id, rootDepthM)} mm</span>
+              <span className="note">for the chosen crop ({rootDepthM} m roots)</span>
+            </div>
+          ) : null}
         </div>
-        <p className="text-[11px] text-muted-foreground mt-3 leading-tight">
-          Saqi uses this to convert raw probe readings into plant-available water %.
+
+        <p className="picker-note">
+          {selected.note} Saqi uses this to turn raw probe readings into plant-available water %.
         </p>
       </div>
     </section>

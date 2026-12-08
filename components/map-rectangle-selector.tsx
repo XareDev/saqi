@@ -8,10 +8,9 @@ import {
   Popup,
   Rectangle,
   useMap,
-  useMapEvent,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { Plus, Undo, Redo, Trash2, Crosshair } from "lucide-react";
+import { Undo, Redo, Trash2, Crosshair } from "lucide-react";
 
 const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 
@@ -32,32 +31,74 @@ export interface MapRectangleSelectorProps {
 }
 
 const COLORS = [
-  "#22c55e",
+  "#3e7834", // moss
   "#3b82f6",
-  "#f59e0b",
+  "#b25636", // terracotta
   "#ec4899",
   "#6366f1",
   "#10b981",
-  "#f97316",
+  "#f59e0b",
   "#8b5cf6",
 ];
 
-function MapEventHandlers({
-  onClick,
-  onDragEnd,
+/** Live drawing overlay: disables map drag, listens to raw mouse events. */
+function DrawController({
+  enabled,
+  onStart,
+  onMove,
+  onEnd,
 }: {
-  onClick: (lat: number, lng: number) => void;
-  onDragEnd: (lat: number, lng: number) => void;
+  enabled: boolean;
+  onStart: (lat: number, lng: number) => void;
+  onMove: (lat: number, lng: number) => void;
+  onEnd: (lat: number, lng: number) => void;
 }) {
   const map = useMap();
-  useMapEvent("click", (e: any) => {
-    const { lat, lng } = e.latlng;
-    onClick(lat, lng);
-  });
-  useMapEvent("dragend", (e: any) => {
-    const { lat, lng } = e.latlng;
-    onDragEnd(lat, lng);
-  });
+
+  useEffect(() => {
+    if (!enabled) {
+      map.dragging.enable();
+      map.getContainer().style.cursor = "";
+      return;
+    }
+    map.dragging.disable();
+    map.getContainer().style.cursor = "crosshair";
+
+    const toLatLng = (e: MouseEvent) => {
+      const container = map.getContainer();
+      const rect = container.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      return map.containerPointToLatLng([x, y]);
+    };
+
+    const handleDown = (e: MouseEvent) => {
+      const ll = toLatLng(e);
+      onStart(ll.lat, ll.lng);
+    };
+    const handleMove = (e: MouseEvent) => {
+      const ll = toLatLng(e);
+      onMove(ll.lat, ll.lng);
+    };
+    const handleUp = (e: MouseEvent) => {
+      const ll = toLatLng(e);
+      onEnd(ll.lat, ll.lng);
+    };
+
+    const container = map.getContainer();
+    container.addEventListener("mousedown", handleDown);
+    container.addEventListener("mousemove", handleMove);
+    container.addEventListener("mouseup", handleUp);
+
+    return () => {
+      map.dragging.enable();
+      container.style.cursor = "";
+      container.removeEventListener("mousedown", handleDown);
+      container.removeEventListener("mousemove", handleMove);
+      container.removeEventListener("mouseup", handleUp);
+    };
+  }, [enabled, map, onStart, onMove, onEnd]);
+
   return null;
 }
 
@@ -71,18 +112,34 @@ export default function MapRectangleSelector({
   const [historyIndex, setHistoryIndex] = useState(0);
   const [isDrawing, setIsDrawing] = useState(false);
   const [drawStart, setDrawStart] = useState<[number, number] | null>(null);
-  const [tempRect, setTempRect] = useState<MapRect | null>(null);
+  const [tempBounds, setTempBounds] = useState<
+    [[number, number], [number, number]] | null
+  >(null);
   const [mounted, setMounted] = useState(false);
-  const mapRef = useRef<any>(null);
   const nextColorRef = useRef(0);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  const recordHistory = useCallback(
+    (newState: MapRect[]) => {
+      setHistory((prev) => {
+        const next = prev.slice(0, historyIndex + 1);
+        next.push(newState);
+        return next;
+      });
+      setHistoryIndex((prev) => prev + 1);
+    },
+    [historyIndex],
+  );
+
   const addRect = useCallback(
-    (bounds: [[number, number], [number, number]], label?: string) => {
-      const id = `rect-${Date.now()}`;
+    (
+      bounds: [[number, number], [number, number]],
+      label?: string,
+    ) => {
+      const id = `rect-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
       const color = COLORS[nextColorRef.current % COLORS.length];
       nextColorRef.current += 1;
       const newRect: MapRect = {
@@ -91,21 +148,13 @@ export default function MapRectangleSelector({
         label: label || `Zone ${rects.length + 1}`,
         color,
       };
-      setRects((prev) => [...prev, newRect]);
-      recordHistory([...rects, newRect]);
-      onSelectionChange([...rects, newRect]);
+      const next = [...rects, newRect];
+      setRects(next);
+      recordHistory(next);
+      onSelectionChange(next);
     },
-    [rects, onSelectionChange]
+    [rects, onSelectionChange, recordHistory],
   );
-
-  const recordHistory = useCallback((newState: MapRect[]) => {
-    setHistory((prev) => {
-      const next = prev.slice(0, historyIndex + 1);
-      next.push(newState);
-      return next;
-    });
-    setHistoryIndex((prev) => prev + 1);
-  }, [historyIndex]);
 
   const undo = useCallback(() => {
     if (historyIndex > 0) {
@@ -125,20 +174,23 @@ export default function MapRectangleSelector({
     }
   }, [history, historyIndex, onSelectionChange]);
 
-  const deleteRect = useCallback((id: string) => {
-    const next = rects.filter((r) => r.id !== id);
-    setRects(next);
-    recordHistory(next);
-    onSelectionChange(next);
-  }, [rects, onSelectionChange]);
+  const deleteRect = useCallback(
+    (id: string) => {
+      const next = rects.filter((r) => r.id !== id);
+      setRects(next);
+      recordHistory(next);
+      onSelectionChange(next);
+    },
+    [rects, onSelectionChange, recordHistory],
+  );
 
   const clearAll = useCallback(() => {
     setRects([]);
     recordHistory([]);
     onSelectionChange([]);
-  }, [onSelectionChange]);
+  }, [onSelectionChange, recordHistory]);
 
-  // Sync initial rects
+  // Sync initial rects once
   useEffect(() => {
     if (initialRects.length > 0 && rects.length === 0) {
       setRects(initialRects);
@@ -146,7 +198,8 @@ export default function MapRectangleSelector({
       setHistoryIndex(0);
       onSelectionChange(initialRects);
     }
-  }, [initialRects, rects.length, onSelectionChange]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialRects]);
 
   const mapCenter = (rects.length > 0
     ? [
@@ -155,32 +208,46 @@ export default function MapRectangleSelector({
       ]
     : [34.85, 5.73]) as [number, number];
 
-  const handleMapClick = useCallback(
-    (e: any) => {
-      if (!isDrawing) {
-        // Start drawing a rectangle from click point
-        setDrawStart([e.latlng.lat, e.latlng.lng]);
-        setIsDrawing(true);
-      }
+  // --- drag-to-draw handlers ---
+  const handleDrawStart = useCallback(
+    (lat: number, lng: number) => {
+      setDrawStart([lat, lng]);
+      setTempBounds(null);
     },
-    [isDrawing]
+    [],
   );
 
-  const handleMapDragEnd = useCallback(
-    (e: any) => {
-      if (isDrawing && drawStart) {
-        const end = [e.latlng.lat, e.latlng.lng];
-        const bounds = [
-          [Math.min(drawStart[0], end[0]), Math.min(drawStart[1], end[1])],
-          [Math.max(drawStart[0], end[0]), Math.max(drawStart[1], end[1])],
-        ];
-        setIsDrawing(false);
-        setDrawStart(null);
-        addRect(bounds as [[number, number], [number, number]]);
-      }
+  const handleDrawMove = useCallback(
+    (lat: number, lng: number) => {
+      if (!drawStart) return;
+      setTempBounds([
+        [Math.min(drawStart[0], lat), Math.min(drawStart[1], lng)],
+        [Math.max(drawStart[0], lat), Math.max(drawStart[1], lng)],
+      ]);
     },
-    [isDrawing, drawStart, addRect]
+    [drawStart],
   );
+
+  const handleDrawEnd = useCallback(
+    (lat: number, lng: number) => {
+      if (!drawStart) return;
+      const bounds: [[number, number], [number, number]] = [
+        [Math.min(drawStart[0], lat), Math.min(drawStart[1], lng)],
+        [Math.max(drawStart[0], lat), Math.max(drawStart[1], lng)],
+      ];
+      // Ignore tiny accidental clicks (less than ~10 m)
+      const size = Math.abs(bounds[1][0] - bounds[0][0]) + Math.abs(bounds[1][1] - bounds[0][1]);
+      if (size > 0.0001) {
+        addRect(bounds);
+      }
+      setDrawStart(null);
+      setTempBounds(null);
+      setIsDrawing(false);
+    },
+    [drawStart, addRect],
+  );
+
+  const fmt = (n: number) => n.toFixed(4);
 
   return (
     <div className={className}>
@@ -194,16 +261,31 @@ export default function MapRectangleSelector({
               : "bg-secondary/50 text-muted-foreground hover:bg-secondary/100"
           }`}
         >
-          <Crosshair className="w-4 h-4 mr-2" />
-          {isDrawing ? "Drawing mode ON — click to start rectangle" : "Draw rectangle"}
+          <Crosshair className="w-4 h-4 mr-2 inline" />
+          {isDrawing ? "Drawing — drag on map" : "Draw rectangle"}
         </button>
-        <button onClick={undo} className="clay-btn p-2 w-9 h-9" title="Undo" disabled={historyIndex === 0}>
+        <button
+          onClick={undo}
+          className="clay-btn p-2 w-9 h-9"
+          title="Undo"
+          disabled={historyIndex === 0}
+        >
           <Undo className="w-4 h-4" />
         </button>
-        <button onClick={redo} className="clay-btn p-2 w-9 h-9" title="Redo" disabled={historyIndex >= history.length - 1}>
+        <button
+          onClick={redo}
+          className="clay-btn p-2 w-9 h-9"
+          title="Redo"
+          disabled={historyIndex >= history.length - 1}
+        >
           <Redo className="w-4 h-4" />
         </button>
-        <button onClick={clearAll} className="clay-btn p-2 w-9 h-9 text-destructive" title="Clear all">
+        <button
+          onClick={clearAll}
+          className="clay-btn p-2 w-9 h-9 text-destructive"
+          title="Clear all"
+          disabled={rects.length === 0}
+        >
           <Trash2 className="w-4 h-4" />
         </button>
         <span className="text-xs text-muted-foreground ml-auto">
@@ -217,15 +299,21 @@ export default function MapRectangleSelector({
           <MapContainer
             center={mapCenter}
             zoom={14}
-            ref={mapRef}
             style={{ height: "100%", width: "100%" }}
             scrollWheelZoom={true}
           >
-            <MapEventHandlers onClick={handleMapClick} onDragEnd={handleMapDragEnd} />
+            <DrawController
+              enabled={isDrawing}
+              onStart={handleDrawStart}
+              onMove={handleDrawMove}
+              onEnd={handleDrawEnd}
+            />
             <TileLayer
-              attribution='&copy; OpenStreetMap contributors'
+              attribution="&copy; OpenStreetMap contributors"
               url={TILE_URL}
             />
+
+            {/* Committed rectangles */}
             {rects.map((rect) => (
               <Rectangle
                 key={rect.id}
@@ -233,20 +321,38 @@ export default function MapRectangleSelector({
                 color={rect.color}
                 weight={2}
                 fillOpacity={0.15}
-                dashArray={isDrawing ? "5, 10" : undefined}
               >
                 <Popup>
-                  <div className="p-2">
-                    <div className="font-semibold text-sm">{rect.label}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
-                      {rect.bounds[0][0].toFixed(4)}, {rect.bounds[0][1].toFixed(4)}
+                  <div style={{ padding: "0.25rem 0" }}>
+                    <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>
+                      {rect.label}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "0.75rem",
+                        color: "#666",
+                        marginTop: "0.25rem",
+                        fontFamily: "monospace",
+                      }}
+                    >
+                      NW: {fmt(rect.bounds[0][0])}, {fmt(rect.bounds[0][1])}
+                      <br />
+                      SE: {fmt(rect.bounds[1][0])}, {fmt(rect.bounds[1][1])}
                     </div>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         deleteRect(rect.id);
                       }}
-                      className="mt-2 text-xs text-destructive underline"
+                      style={{
+                        marginTop: "0.5rem",
+                        fontSize: "0.75rem",
+                        color: "#b7312c",
+                        textDecoration: "underline",
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                      }}
                     >
                       Remove zone
                     </button>
@@ -254,27 +360,35 @@ export default function MapRectangleSelector({
                 </Popup>
               </Rectangle>
             ))}
-            {isDrawing && drawStart && tempRect && (
+
+            {/* Live preview rectangle while dragging */}
+            {isDrawing && tempBounds && (
               <Rectangle
-                bounds={tempRect.bounds}
+                bounds={tempBounds}
                 color="#94a3b8"
                 weight={2}
-                fillOpacity={0.05}
-                dashArray="5, 10"
+                fillOpacity={0.08}
+                dashArray="6, 8"
               />
             )}
+
+            {/* Center markers */}
             {rects.map((rect) => (
               <Marker
                 key={`marker-${rect.id}`}
-                position={[
-                  (rect.bounds[0][0] + rect.bounds[1][0]) / 2,
-                  (rect.bounds[0][1] + rect.bounds[1][1]) / 2,
-                ] as [number, number]}
+                position={
+                  [
+                    (rect.bounds[0][0] + rect.bounds[1][0]) / 2,
+                    (rect.bounds[0][1] + rect.bounds[1][1]) / 2,
+                  ] as [number, number]
+                }
               >
                 <Popup>{rect.label}</Popup>
               </Marker>
             ))}
           </MapContainer>
+
+          {/* Floating undo/redo on map */}
           <div className="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
             <button
               onClick={undo}
@@ -310,13 +424,18 @@ export default function MapRectangleSelector({
             {rects.map((rect) => (
               <div
                 key={rect.id}
-                className={`clay-card p-3 flex items-center gap-3 cursor-pointer border-l-2 border-l-${rect.color === "#22c55e" ? "primary" : rect.color === "#3b82f6" ? "secondary" : "accent"}`}
+                className="clay-card p-3 flex items-center gap-3 cursor-pointer"
+                style={{ borderLeft: `3px solid ${rect.color}` }}
               >
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: rect.color }} />
-                <div className="flex-1">
+                <div
+                  className="w-3 h-3 rounded-full shrink-0"
+                  style={{ backgroundColor: rect.color }}
+                />
+                <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium truncate">{rect.label}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {rect.bounds[0][0].toFixed(4)}, {rect.bounds[0][1].toFixed(4)}
+                  <div className="text-xs text-muted-foreground" style={{ fontFamily: "monospace" }}>
+                    {fmt(rect.bounds[0][0])}, {fmt(rect.bounds[0][1])} →{" "}
+                    {fmt(rect.bounds[1][0])}, {fmt(rect.bounds[1][1])}
                   </div>
                 </div>
                 <button
@@ -324,7 +443,7 @@ export default function MapRectangleSelector({
                     e.stopPropagation();
                     deleteRect(rect.id);
                   }}
-                  className="text-xs text-destructive hover:underline"
+                  className="text-xs text-destructive hover:underline shrink-0"
                 >
                   Remove
                 </button>
