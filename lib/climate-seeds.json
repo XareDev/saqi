@@ -1,0 +1,1270 @@
+{
+  "generatedAt": "2026-12-08T12:18:31.307Z",
+  "source": "NASA POWER climatology API, community=AG, 25-year normals (2001–2025)",
+  "points": {
+    "34.85,5.73": {
+      "name": "Biskra — Ziban",
+      "lat": 34.85,
+      "lon": 5.73,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.73,
+            34.85,
+            380.25
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 11.77,
+              "FEB": 15.39,
+              "MAR": 19.64,
+              "APR": 23.57,
+              "MAY": 26.43,
+              "JUN": 28.56,
+              "JUL": 28.26,
+              "AUG": 25.27,
+              "SEP": 20.33,
+              "OCT": 16.29,
+              "NOV": 12.32,
+              "DEC": 10.49,
+              "ANN": 19.88
+            },
+            "PRECTOTCORR": {
+              "JAN": 0.74,
+              "FEB": 0.48,
+              "MAR": 0.81,
+              "APR": 1.06,
+              "MAY": 0.88,
+              "JUN": 0.33,
+              "JUL": 0.12,
+              "AUG": 0.47,
+              "SEP": 1.09,
+              "OCT": 0.93,
+              "NOV": 0.7,
+              "DEC": 0.72,
+              "ANN": 0.69
+            },
+            "RH2M": {
+              "JAN": 64.71,
+              "FEB": 58.16,
+              "MAR": 50.48,
+              "APR": 45.43,
+              "MAY": 39.66,
+              "JUN": 31.67,
+              "JUL": 25.64,
+              "AUG": 29.84,
+              "SEP": 42.46,
+              "OCT": 48.67,
+              "NOV": 59.27,
+              "DEC": 66.9,
+              "ANN": 46.84
+            },
+            "T2M": {
+              "JAN": 8.81,
+              "FEB": 9.94,
+              "MAR": 14.04,
+              "APR": 18.38,
+              "MAY": 23.14,
+              "JUN": 28.69,
+              "JUL": 32.57,
+              "AUG": 31.67,
+              "SEP": 26.43,
+              "OCT": 21.05,
+              "NOV": 13.89,
+              "DEC": 9.67,
+              "ANN": 19.91
+            },
+            "T2M_MAX": {
+              "JAN": 24.93,
+              "FEB": 28.44,
+              "MAR": 31.77,
+              "APR": 35.18,
+              "MAY": 42.92,
+              "JUN": 44.27,
+              "JUL": 46.5,
+              "AUG": 45.68,
+              "SEP": 41.21,
+              "OCT": 36.46,
+              "NOV": 30,
+              "DEC": 24.56,
+              "ANN": 46.5
+            },
+            "T2M_MIN": {
+              "JAN": -4.59,
+              "FEB": -3.35,
+              "MAR": -0.82,
+              "APR": 2.51,
+              "MAY": 6.01,
+              "JUN": 8.08,
+              "JUL": 17.28,
+              "AUG": 16.39,
+              "SEP": 11.37,
+              "OCT": 5.34,
+              "NOV": 0.95,
+              "DEC": -2.22,
+              "ANN": -4.59
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.195,
+          "process": 0.02
+        }
+      }
+    },
+    "33.37,6.86": {
+      "name": "El Oued — Souf",
+      "lat": 33.37,
+      "lon": 6.86,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            6.86,
+            33.37,
+            62.57
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 12.54,
+              "FEB": 16.21,
+              "MAR": 20.24,
+              "APR": 24.14,
+              "MAY": 26.55,
+              "JUN": 28.24,
+              "JUL": 28,
+              "AUG": 25.22,
+              "SEP": 20.86,
+              "OCT": 16.72,
+              "NOV": 13.03,
+              "DEC": 11.18,
+              "ANN": 20.26
+            },
+            "PRECTOTCORR": {
+              "JAN": 0.4,
+              "FEB": 0.17,
+              "MAR": 0.34,
+              "APR": 0.45,
+              "MAY": 0.23,
+              "JUN": 0.07,
+              "JUL": 0.01,
+              "AUG": 0.12,
+              "SEP": 0.3,
+              "OCT": 0.26,
+              "NOV": 0.29,
+              "DEC": 0.23,
+              "ANN": 0.24
+            },
+            "RH2M": {
+              "JAN": 60.63,
+              "FEB": 51.86,
+              "MAR": 44.12,
+              "APR": 38.97,
+              "MAY": 33.82,
+              "JUN": 28.66,
+              "JUL": 25.21,
+              "AUG": 29,
+              "SEP": 37.98,
+              "OCT": 43.43,
+              "NOV": 52.27,
+              "DEC": 61.9,
+              "ANN": 42.28
+            },
+            "T2M": {
+              "JAN": 9.72,
+              "FEB": 11.38,
+              "MAR": 15.9,
+              "APR": 20.63,
+              "MAY": 25.4,
+              "JUN": 30.27,
+              "JUL": 33.66,
+              "AUG": 32.98,
+              "SEP": 28.75,
+              "OCT": 23.26,
+              "NOV": 15.79,
+              "DEC": 10.91,
+              "ANN": 21.61
+            },
+            "T2M_MAX": {
+              "JAN": 24.14,
+              "FEB": 30.51,
+              "MAR": 34.01,
+              "APR": 38.44,
+              "MAY": 44.93,
+              "JUN": 46.21,
+              "JUL": 47.64,
+              "AUG": 46.74,
+              "SEP": 44.45,
+              "OCT": 39.5,
+              "NOV": 32.44,
+              "DEC": 25.1,
+              "ANN": 47.64
+            },
+            "T2M_MIN": {
+              "JAN": -2.38,
+              "FEB": -1.25,
+              "MAR": 0.76,
+              "APR": 6.01,
+              "MAY": 10.36,
+              "JUN": 13.5,
+              "JUL": 20.64,
+              "AUG": 21.48,
+              "SEP": 13.96,
+              "OCT": 8.14,
+              "NOV": 2.37,
+              "DEC": -1.64,
+              "ANN": -2.38
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.181,
+          "process": 0.03
+        }
+      }
+    },
+    "27.87,-0.29": {
+      "name": "Adrar — Touat",
+      "lat": 27.87,
+      "lon": -0.29,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -0.29,
+            27.87,
+            292.84
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 15.73,
+              "FEB": 18.78,
+              "MAR": 22.61,
+              "APR": 25.24,
+              "MAY": 26.87,
+              "JUN": 28.17,
+              "JUL": 28.06,
+              "AUG": 26.11,
+              "SEP": 22.59,
+              "OCT": 19.08,
+              "NOV": 16.11,
+              "DEC": 14.29,
+              "ANN": 21.98
+            },
+            "PRECTOTCORR": {
+              "JAN": 0.12,
+              "FEB": 0.08,
+              "MAR": 0.13,
+              "APR": 0.14,
+              "MAY": 0.05,
+              "JUN": 0.01,
+              "JUL": 0.02,
+              "AUG": 0.01,
+              "SEP": 0.28,
+              "OCT": 0.2,
+              "NOV": 0.06,
+              "DEC": 0.08,
+              "ANN": 0.1
+            },
+            "RH2M": {
+              "JAN": 39.7,
+              "FEB": 32.2,
+              "MAR": 24.64,
+              "APR": 20.04,
+              "MAY": 16.17,
+              "JUN": 12.26,
+              "JUL": 10.57,
+              "AUG": 13.65,
+              "SEP": 19.08,
+              "OCT": 26.18,
+              "NOV": 33.19,
+              "DEC": 43.48,
+              "ANN": 24.24
+            },
+            "T2M": {
+              "JAN": 12.33,
+              "FEB": 15.23,
+              "MAR": 20.15,
+              "APR": 25.2,
+              "MAY": 30.1,
+              "JUN": 34.81,
+              "JUL": 38.08,
+              "AUG": 37.13,
+              "SEP": 33.27,
+              "OCT": 26.89,
+              "NOV": 18.83,
+              "DEC": 13.62,
+              "ANN": 25.52
+            },
+            "T2M_MAX": {
+              "JAN": 27.78,
+              "FEB": 36.85,
+              "MAR": 38.73,
+              "APR": 43.43,
+              "MAY": 45.19,
+              "JUN": 47.88,
+              "JUL": 49.19,
+              "AUG": 48.2,
+              "SEP": 45.98,
+              "OCT": 43.42,
+              "NOV": 36.44,
+              "DEC": 30.81,
+              "ANN": 49.19
+            },
+            "T2M_MIN": {
+              "JAN": -0.67,
+              "FEB": -0.49,
+              "MAR": 2.93,
+              "APR": 8.5,
+              "MAY": 13.79,
+              "JUN": 18.07,
+              "JUL": 24.15,
+              "AUG": 23.77,
+              "SEP": 17.08,
+              "OCT": 9.64,
+              "NOV": 4.25,
+              "DEC": -0.51,
+              "ANN": -0.67
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.275,
+          "process": 0.03
+        }
+      }
+    },
+    "36.59,2.45": {
+      "name": "Tipaza — Mitidja",
+      "lat": 36.59,
+      "lon": 2.45,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.45,
+            36.59,
+            318.8
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 9.02,
+              "FEB": 11.98,
+              "MAR": 16.24,
+              "APR": 19.97,
+              "MAY": 23.35,
+              "JUN": 26.98,
+              "JUL": 26.67,
+              "AUG": 23.82,
+              "SEP": 18.69,
+              "OCT": 14.29,
+              "NOV": 9.61,
+              "DEC": 8.07,
+              "ANN": 17.42
+            },
+            "PRECTOTCORR": {
+              "JAN": 2.36,
+              "FEB": 2.22,
+              "MAR": 1.96,
+              "APR": 1.87,
+              "MAY": 1.3,
+              "JUN": 0.44,
+              "JUL": 0.12,
+              "AUG": 0.35,
+              "SEP": 1.1,
+              "OCT": 1.62,
+              "NOV": 2.78,
+              "DEC": 2.32,
+              "ANN": 1.53
+            },
+            "RH2M": {
+              "JAN": 76.49,
+              "FEB": 75.11,
+              "MAR": 73.2,
+              "APR": 70.76,
+              "MAY": 66.25,
+              "JUN": 59.04,
+              "JUL": 53.99,
+              "AUG": 55.95,
+              "SEP": 63.43,
+              "OCT": 65.81,
+              "NOV": 72.44,
+              "DEC": 76.81,
+              "ANN": 67.39
+            },
+            "T2M": {
+              "JAN": 10.31,
+              "FEB": 10.55,
+              "MAR": 12.92,
+              "APR": 15.49,
+              "MAY": 18.9,
+              "JUN": 23.39,
+              "JUL": 26.9,
+              "AUG": 27.12,
+              "SEP": 23.64,
+              "OCT": 20.09,
+              "NOV": 14.62,
+              "DEC": 11.41,
+              "ANN": 17.99
+            },
+            "T2M_MAX": {
+              "JAN": 21.62,
+              "FEB": 25.19,
+              "MAR": 29.01,
+              "APR": 32.39,
+              "MAY": 36.07,
+              "JUN": 38.34,
+              "JUL": 39.48,
+              "AUG": 40.46,
+              "SEP": 37.16,
+              "OCT": 34.71,
+              "NOV": 28.71,
+              "DEC": 23.99,
+              "ANN": 40.46
+            },
+            "T2M_MIN": {
+              "JAN": 0.14,
+              "FEB": 1.12,
+              "MAR": 1.89,
+              "APR": 6.14,
+              "MAY": 7.12,
+              "JUN": 10.23,
+              "JUL": 16,
+              "AUG": 17.32,
+              "SEP": 13.79,
+              "OCT": 7.9,
+              "NOV": 5.17,
+              "DEC": 1.45,
+              "ANN": 0.14
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.229,
+          "process": 0.02
+        }
+      }
+    },
+    "36.19,5.41": {
+      "name": "Sétif — high plains",
+      "lat": 36.19,
+      "lon": 5.41,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.41,
+            36.19,
+            991.1
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 8.63,
+              "FEB": 11.47,
+              "MAR": 15.63,
+              "APR": 19.51,
+              "MAY": 23.15,
+              "JUN": 26.81,
+              "JUL": 26.74,
+              "AUG": 23.59,
+              "SEP": 18.01,
+              "OCT": 13.85,
+              "NOV": 9.37,
+              "DEC": 7.7,
+              "ANN": 17.07
+            },
+            "PRECTOTCORR": {
+              "JAN": 2.37,
+              "FEB": 1.88,
+              "MAR": 1.91,
+              "APR": 2.12,
+              "MAY": 1.8,
+              "JUN": 0.7,
+              "JUL": 0.3,
+              "AUG": 0.73,
+              "SEP": 1.89,
+              "OCT": 1.52,
+              "NOV": 2,
+              "DEC": 2.22,
+              "ANN": 1.62
+            },
+            "RH2M": {
+              "JAN": 80.02,
+              "FEB": 75.57,
+              "MAR": 69.38,
+              "APR": 65.18,
+              "MAY": 60.88,
+              "JUN": 53.53,
+              "JUL": 46.22,
+              "AUG": 48.27,
+              "SEP": 62.62,
+              "OCT": 66.96,
+              "NOV": 76.21,
+              "DEC": 81.89,
+              "ANN": 65.5
+            },
+            "T2M": {
+              "JAN": 4.73,
+              "FEB": 5.36,
+              "MAR": 8.84,
+              "APR": 12.56,
+              "MAY": 16.68,
+              "JUN": 21.68,
+              "JUL": 25.44,
+              "AUG": 25.04,
+              "SEP": 20.14,
+              "OCT": 15.68,
+              "NOV": 9.3,
+              "DEC": 5.71,
+              "ANN": 14.31
+            },
+            "T2M_MAX": {
+              "JAN": 20.34,
+              "FEB": 25.08,
+              "MAR": 27.96,
+              "APR": 29.6,
+              "MAY": 35.67,
+              "JUN": 38.06,
+              "JUL": 38.97,
+              "AUG": 39.44,
+              "SEP": 35.19,
+              "OCT": 32.35,
+              "NOV": 24.48,
+              "DEC": 22.6,
+              "ANN": 39.44
+            },
+            "T2M_MIN": {
+              "JAN": -7.24,
+              "FEB": -10.28,
+              "MAR": -5.4,
+              "APR": -2.45,
+              "MAY": 1.82,
+              "JUN": 3.66,
+              "JUL": 9.13,
+              "AUG": 11.07,
+              "SEP": 6.96,
+              "OCT": 0.04,
+              "NOV": -4.15,
+              "DEC": -5.39,
+              "ANN": -10.28
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.234,
+          "process": 0.03
+        }
+      }
+    },
+    "35.70,-0.63": {
+      "name": "Oran — coastal",
+      "lat": 35.7,
+      "lon": -0.63,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -0.63,
+            35.7,
+            249.89
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 10.1,
+              "FEB": 13.22,
+              "MAR": 17.49,
+              "APR": 21.03,
+              "MAY": 24.42,
+              "JUN": 27,
+              "JUL": 26.38,
+              "AUG": 24,
+              "SEP": 19.23,
+              "OCT": 15.04,
+              "NOV": 10.53,
+              "DEC": 9.02,
+              "ANN": 18.14
+            },
+            "PRECTOTCORR": {
+              "JAN": 2.1,
+              "FEB": 1.7,
+              "MAR": 1.61,
+              "APR": 2.18,
+              "MAY": 1.26,
+              "JUN": 0.39,
+              "JUL": 0.14,
+              "AUG": 0.41,
+              "SEP": 1.05,
+              "OCT": 1.59,
+              "NOV": 2.63,
+              "DEC": 1.92,
+              "ANN": 1.41
+            },
+            "RH2M": {
+              "JAN": 74.07,
+              "FEB": 71.8,
+              "MAR": 69.66,
+              "APR": 67.87,
+              "MAY": 64.59,
+              "JUN": 60.16,
+              "JUL": 55.46,
+              "AUG": 57.3,
+              "SEP": 64.11,
+              "OCT": 65.53,
+              "NOV": 70.65,
+              "DEC": 73.91,
+              "ANN": 66.22
+            },
+            "T2M": {
+              "JAN": 11.19,
+              "FEB": 11.79,
+              "MAR": 14.05,
+              "APR": 16.42,
+              "MAY": 19.6,
+              "JUN": 23.57,
+              "JUL": 26.92,
+              "AUG": 27.29,
+              "SEP": 23.93,
+              "OCT": 20.46,
+              "NOV": 15.13,
+              "DEC": 12.23,
+              "ANN": 18.59
+            },
+            "T2M_MAX": {
+              "JAN": 22.89,
+              "FEB": 30.19,
+              "MAR": 32.43,
+              "APR": 32.69,
+              "MAY": 38.07,
+              "JUN": 40.98,
+              "JUL": 45.48,
+              "AUG": 44.04,
+              "SEP": 39.85,
+              "OCT": 36.43,
+              "NOV": 30.03,
+              "DEC": 27.27,
+              "ANN": 45.48
+            },
+            "T2M_MIN": {
+              "JAN": 0.65,
+              "FEB": 0.12,
+              "MAR": 0.93,
+              "APR": 5.7,
+              "MAY": 8.18,
+              "JUN": 12.59,
+              "JUL": 15.54,
+              "AUG": 18.17,
+              "SEP": 14.24,
+              "OCT": 9.56,
+              "NOV": 4.38,
+              "DEC": 1.14,
+              "ANN": 0.12
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.228,
+          "process": 0.03
+        }
+      }
+    },
+    "32.49,3.67": {
+      "name": "Ghardaïa — M'zab",
+      "lat": 32.49,
+      "lon": 3.67,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            3.67,
+            32.49,
+            522.19
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 13.34,
+              "FEB": 16.94,
+              "MAR": 21.15,
+              "APR": 24.84,
+              "MAY": 27.16,
+              "JUN": 28.78,
+              "JUL": 28.24,
+              "AUG": 25.71,
+              "SEP": 21.31,
+              "OCT": 17.61,
+              "NOV": 13.88,
+              "DEC": 12.03,
+              "ANN": 20.93
+            },
+            "PRECTOTCORR": {
+              "JAN": 0.35,
+              "FEB": 0.15,
+              "MAR": 0.34,
+              "APR": 0.23,
+              "MAY": 0.23,
+              "JUN": 0.12,
+              "JUL": 0.05,
+              "AUG": 0.14,
+              "SEP": 0.42,
+              "OCT": 0.32,
+              "NOV": 0.26,
+              "DEC": 0.29,
+              "ANN": 0.24
+            },
+            "RH2M": {
+              "JAN": 58.5,
+              "FEB": 50.31,
+              "MAR": 41.81,
+              "APR": 36.02,
+              "MAY": 29.52,
+              "JUN": 23.62,
+              "JUL": 18.55,
+              "AUG": 22.43,
+              "SEP": 32.75,
+              "OCT": 40.2,
+              "NOV": 51.29,
+              "DEC": 61.89,
+              "ANN": 38.85
+            },
+            "T2M": {
+              "JAN": 8.6,
+              "FEB": 10.32,
+              "MAR": 14.89,
+              "APR": 19.45,
+              "MAY": 24.42,
+              "JUN": 29.73,
+              "JUL": 33.59,
+              "AUG": 32.59,
+              "SEP": 27.6,
+              "OCT": 21.77,
+              "NOV": 14.09,
+              "DEC": 9.6,
+              "ANN": 20.61
+            },
+            "T2M_MAX": {
+              "JAN": 25.86,
+              "FEB": 33.1,
+              "MAR": 34.59,
+              "APR": 38.25,
+              "MAY": 42.73,
+              "JUN": 44.61,
+              "JUL": 47.02,
+              "AUG": 46.19,
+              "SEP": 43.61,
+              "OCT": 38.82,
+              "NOV": 31.62,
+              "DEC": 26.33,
+              "ANN": 47.02
+            },
+            "T2M_MIN": {
+              "JAN": -3.6,
+              "FEB": -3.64,
+              "MAR": -1.32,
+              "APR": 4.04,
+              "MAY": 8.6,
+              "JUN": 12.86,
+              "JUL": 19.07,
+              "AUG": 19.89,
+              "SEP": 12.97,
+              "OCT": 5.56,
+              "NOV": 0.94,
+              "DEC": -2.54,
+              "ANN": -3.64
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.228,
+          "process": 0.03
+        }
+      }
+    },
+    "36.36,6.61": {
+      "name": "Constantine",
+      "lat": 36.36,
+      "lon": 6.61,
+      "response": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            6.61,
+            36.36,
+            529.88
+          ]
+        },
+        "properties": {
+          "parameter": {
+            "ALLSKY_SFC_SW_DWN": {
+              "JAN": 8.64,
+              "FEB": 11.58,
+              "MAR": 15.8,
+              "APR": 19.65,
+              "MAY": 23.32,
+              "JUN": 27.03,
+              "JUL": 26.96,
+              "AUG": 23.77,
+              "SEP": 18.07,
+              "OCT": 13.96,
+              "NOV": 9.48,
+              "DEC": 7.71,
+              "ANN": 17.19
+            },
+            "PRECTOTCORR": {
+              "JAN": 3.09,
+              "FEB": 2.63,
+              "MAR": 2.44,
+              "APR": 2.34,
+              "MAY": 1.77,
+              "JUN": 0.59,
+              "JUL": 0.28,
+              "AUG": 0.93,
+              "SEP": 1.87,
+              "OCT": 2.09,
+              "NOV": 2.98,
+              "DEC": 3.02,
+              "ANN": 2
+            },
+            "RH2M": {
+              "JAN": 80.95,
+              "FEB": 78.77,
+              "MAR": 75.19,
+              "APR": 72.15,
+              "MAY": 66.06,
+              "JUN": 54.9,
+              "JUL": 46.07,
+              "AUG": 48.98,
+              "SEP": 63.45,
+              "OCT": 66.63,
+              "NOV": 75.26,
+              "DEC": 81.18,
+              "ANN": 67.39
+            },
+            "T2M": {
+              "JAN": 7.58,
+              "FEB": 7.96,
+              "MAR": 10.86,
+              "APR": 14.07,
+              "MAY": 18.03,
+              "JUN": 23.4,
+              "JUL": 27.35,
+              "AUG": 26.99,
+              "SEP": 22.4,
+              "OCT": 18.52,
+              "NOV": 12.38,
+              "DEC": 8.69,
+              "ANN": 16.57
+            },
+            "T2M_MAX": {
+              "JAN": 23.79,
+              "FEB": 26.83,
+              "MAR": 31.57,
+              "APR": 32.69,
+              "MAY": 39.82,
+              "JUN": 43.85,
+              "JUL": 44.96,
+              "AUG": 44.75,
+              "SEP": 40.01,
+              "OCT": 38.26,
+              "NOV": 30.19,
+              "DEC": 23.96,
+              "ANN": 44.96
+            },
+            "T2M_MIN": {
+              "JAN": -3.16,
+              "FEB": -3.31,
+              "MAR": -1.98,
+              "APR": 0.35,
+              "MAY": 4.63,
+              "JUN": 7.06,
+              "JUL": 12.23,
+              "AUG": 12.52,
+              "SEP": 8.99,
+              "OCT": 4.71,
+              "NOV": -0.13,
+              "DEC": -3.2,
+              "ANN": -3.31
+            }
+          }
+        },
+        "header": {
+          "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+          "api": {
+            "version": "v2.10.2",
+            "name": "POWER Climatology API"
+          },
+          "sources": [
+            "MERRA2",
+            "SYN1DEG",
+            "POWER"
+          ],
+          "fill_value": -999,
+          "time_standard": "LST",
+          "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+        },
+        "messages": [
+          "The requested parameters are retrieved from a pre-computed climatological period (January 2001 - December 2025)"
+        ],
+        "parameters": {
+          "ALLSKY_SFC_SW_DWN": {
+            "units": "MJ/m^2/day",
+            "longname": "All Sky Surface Shortwave Downward Irradiance"
+          },
+          "PRECTOTCORR": {
+            "units": "mm/day",
+            "longname": "Precipitation Corrected"
+          },
+          "RH2M": {
+            "units": "%",
+            "longname": "Relative Humidity at 2 Meters"
+          },
+          "T2M": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters"
+          },
+          "T2M_MAX": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Maximum"
+          },
+          "T2M_MIN": {
+            "units": "C",
+            "longname": "Temperature at 2 Meters Minimum"
+          }
+        },
+        "times": {
+          "data": 0.212,
+          "process": 0.03
+        }
+      }
+    }
+  }
+}
