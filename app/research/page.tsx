@@ -103,7 +103,31 @@ export default function ResearchPage() {
     }
     setSearchLoading(true);
     try {
-      // Try OpenPlantDB first (no auth)
+      // Try TREFLE first (needs token)
+      if (TREFLE_TOKEN) {
+        const trefleRes = await fetch(
+          `https://trefle.io/api/v1/plants/search?token=${TREFLE_TOKEN}&q=${encodeURIComponent(query)}&per_page=10`,
+        );
+        if (trefleRes.ok) {
+          const trefleData = await trefleRes.json();
+          const mapped: PlantRecord[] = (trefleData.data || []).map((p: any) => ({
+            id: `trefle-${p.id}`,
+            scientific_name: p.scientific_name || p.common_name || "",
+            common_name: p.common_name,
+            family: p.family,
+            genus: p.genus,
+            image_url: p.image_url ?? null,
+            edible: p.edible_part ? true : null,
+            duration: p.duration ?? null,
+            synonyms_count: null,
+          }));
+          if (mapped.length > 0) {
+            setSearchResults(mapped);
+            return;
+          }
+        }
+      }
+      // Try OpenPlantDB next (no auth)
       const res = await fetch(`https://plants.fairbrook.org/api/plants?q=${encodeURIComponent(query)}&limit=10`);
       if (res.ok) {
         const data = await res.json();
@@ -118,10 +142,12 @@ export default function ResearchPage() {
           duration: p.duration,
           synonyms_count: p.synonyms_count,
         })) || [];
-        setSearchResults(mapped);
-      } else {
-        throw new Error("OpenPlantDB failed");
+        if (mapped.length > 0) {
+          setSearchResults(mapped);
+          return;
+        }
       }
+      throw new Error("All plant APIs failed");
     } catch {
       // Fallback to local seeds
       setSearchResults(PLANT_SEEDS.filter((p) =>
